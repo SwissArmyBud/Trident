@@ -85,6 +85,11 @@
       @@include(@@coreJS)
     </script>
 
+    <!-- IMPORT SHARED HEADER JS -->
+    <script>
+      @@include("./AndrewPorter-header.mj")
+    </script>
+
   	<!-- IMPORT PAGE JS -->
     <script>
       @@include(@@pageJS)

@@ -1,6 +1,8 @@
 # Normally this is uncommented, but for public access in repo leave as is
 # project/dist
 
+project/**/*-cv.*
+
 # Project intermediates
 *.ms
 *.mj

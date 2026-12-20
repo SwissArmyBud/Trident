@@ -1,64 +1,5 @@
 
-const nodeOf = type => $("<" + type + ">");
-const appendTo = (child, parent) => parent[0].appendChild(child[0]);
-
-// Personal Information for injection
-const personalInfo = {
-  name: "Andrew Porter",
-  title: "Software Engineer",
-  tagline: "A passion for all things computing, all the time.",
-  envelope: "SwissArmyBud@gmail.com", // Short-circuit FA-Icon for *EMAIL* key
-  linkedin: "linkedin.com/SwissArmyBud",
-  github: "github.com/SwissArmyBud"
-};
-
-// *********************** NAME BLOCKS ***********************
-// List of name/title/tag blocks
-const nameBlocks = [
-  { type: "h3", class: "no-bm", id: "name" },
-  { type: "h5", class: "no-bm tx-green", id: "title" },
-  { type: "p", class: "b no-bm", id: "tagline" }
-];
-// Get DOM node from block
-const getNameNode = (block) => nodeOf(block.type)
-                              .addClass(block.class)
-                              .text(personalInfo[block.id]);
-
-// Get base div and append created nodes
-const nameBlock = nodeOf("div")
-                 .attr("id", "nameBlock")
-                 .addClass("six columns");
-nameBlocks.map(getNameNode)
-          // Direct append until microCash fixed
-          .map(node => appendTo(node, nameBlock));
-
-
-// *********************** CONTACT BLOCKS ***********************
-// List of contact areas, linked to PI keys above
-const contactBlocks = [
-  "envelope",
-  "linkedin",
-  "github"
-];
-// Get DOM node from string
-const getContactNode = (field) => {
-  let headline = nodeOf("h5")
-                 .addClass("no-bm d-ibl v-align")
-                 .text(personalInfo[field]);
-  let icon = nodeOf("div").addClass("fa d-ibl v-align " + field);
-  let node = nodeOf("div");
-  // Direct append until microCash fixed
-  appendTo(headline, node);
-  appendTo(icon, node);
-  return node;
-};
-// Get base div and append created nodes
-const contactBlock = nodeOf("div")
-                    .attr("id", "contactBlock")
-                    .addClass("five columns");
-contactBlocks.map(getContactNode)
-             // Direct append until microCash fixed
-             .map(node => appendTo(node, contactBlock));
+// Helpers and personal info come from AndrewPorter-header.js
 
 // *********************** EDUCATION BLOCK ***********************
 const educationBlocks = [
@@ -121,27 +62,13 @@ const experienceInfo = [
   // },
   {
     company: "MBay Systems",
-    title: "Platform Engineer - June 2021",
+    title: "Embedded Engineer, Fullstack - June 2021",
     dates: "2017 - 2021",
     duties: [
-      "Leverage DevOps to provide cloud-native Platform-as-a-Service",
+      "Built hardware prototypes, wrote firmware, and designed final PCBs",
+      "Created cloud-based software for device services and integrations"
     ],
-    positions: [
-      {
-        name: "Software Engineer - October 2017",
-        duties: [
-          "Responsible for implementing and customizing software solutions",
-        ]
-      },
-      {
-        name: "Embedded Systems Engineer - January 2017",
-        duties: [
-          "Responsible for establishing \"first-light\" on new embedded systems",
-          "Built hardware prototypes, wrote firmware, and designed final PCBs",
-          // "Production hardened platforms for deployments to Edge networks",
-        ]
-      },
-    ]
+    positions: [ ]
   },
   {
     company: "Capital Insurance Group",
@@ -149,7 +76,6 @@ const experienceInfo = [
     dates: "2020 - 2022",
     duties: [
       "Develop functionality and fix bugs in Guidewire InsuranceSuite",
-      "Responsible for $500MM of incoming, $100MM of outgoing payments",
       "Create or improve DevOps approaches for all of CIG's applications",
       "Onboard, mentor, crosstrain both new hires and current engineers"
     ],
@@ -173,12 +99,23 @@ const experienceInfo = [
   {
     company: "Autodesk",
     title: "Senior Software Engineer, Platform Services - September 2022",
-    dates: "2022 - current",
+    dates: "2022 - 2025",
     duties: [
       "Tech Lead on greenfield highly-customized Backstage implementation, for an Internal Developer Portal with 5000+ users across the company",
       "Internship mentor and cross-trained internal IDP contributor teams",
       "Owned & maintained high volume Tier-2 API in Autodesk Platform Services at \"four nines\" across 3 commercial geo-regions plus FedRAMP",
       "Contributed to Developer Enablement tooling & systems across APS"
+    ],
+    positions: [ ]
+  },
+  {
+    company: "315Concepts",
+    title: "Founder - 2026",
+    dates: "current",
+    duties: [
+      "Founded device and services company for IoT, cloud, and applied AI",
+      "Built and launched CHaaS, a retail IoT device and subscription service for monitoring AI coding sessions, on Cloudflare Workers and K3S/NATS",
+      "Released open source tooling for K3S, Traefik, Ory, and AI agents"
     ],
     positions: [ ]
   }
@@ -238,9 +175,9 @@ const skillsInfo = [
     list: {
       class: "",
       items: [
-        "Internally motivated to perform at a high level",
+        "Growth mindset and open to feedback from all levels",
         "Quick learner and enjoy designing usable solutions",
-        "Willingness to accept both criticism and help",
+        "Customer-first perspective on project value delivery",
         "Effective and consistent communication across teams",
         "Capable of technical writing for variety of audiences"
       ]
@@ -252,15 +189,15 @@ const skillsInfo = [
     list: {
       class: "",
       items: [
-        "Capable of quickly becoming productive in new languages, frameworks, and environments",
-        "Focus on enabling continuous integration for low-friction build/test/deploy workflows",
         "Ability to navigate and debug large code bases effectively, using basic tools and methods",
-        "Strong high-level understanding of networks and networking technology/topology/protocols",
-        "History of performing strongly when a member of a team or when serving in a leadership role",
-        "Good experience virtualizing resources and utilizing cloud services/providers for solutions",
-        "Leveraging DevOps to reduce team bandwidth requirements for the build/test/deploy chain",
-        "Software/application engineering to support \"smart\" conversions of hardware/devices",
-        "Hardware design and engineering, including basic PCB design and manufacturing"
+        "Capable of quickly becoming productive in new languages, frameworks, and environments",
+        "Leveraging DevOps and continuous integration for low-friction build/test/deploy workflows",
+        "Utilizing cloud providers and virtualized resources, with strong networking fundamentals",
+        "Designing agentic workflows and LLM applications using RAG, tool calling, and MCP integrations",
+        "Training and evaluating machine learning models, backed by a Data Science specialization",
+        "Integrating model inference into applications, with caching, retries, and request logging",
+        "Commercializing AI-backed products, from prototype through retail device and paid subscription",
+        "Hardware and PCB design, plus software engineering for \"smart\" device conversions"
       ]
     }
   },
@@ -270,37 +207,32 @@ const skillsInfo = [
     list: {
       class: "bg-green",
       items: [
-        "JavaScript/NodeJS",
-        "C/C++",
-        "C#/.NET",
-        "Java/Springboot",
-        "Angular/React",
+        "JavaScript & Node",
+        "C & C++",
+        "C# & .NET",
+        "Java & Springboot",
+        "React",
         "Golang",
-        "SQL/noSQL",
-        "DevOps",
+        "MySQL & Postgres",
         "Jenkins",
-        "Docker",
-        "Kubernetes",
-        "Terraform",
-        "Ansible",
-        "Backstage",
-        "BASH/PowerShell",
-        "Git/Github",
-        "Win/Linux",
-        "AWS/Azure",
-        "DigitalOcean",
-        "Cloudflare"
+        "Docker", "Kubernetes",
+        "Terraform", "Ansible",
+        "BASH & PowerShell",
+        "Git",
+        "Linux",
+        "AWS", "GCP", "Azure",
+        "DigitalOcean", "Cloudflare"
       ]
     }
   },
   {
-    title: "REFERENCES",
+    title: "OPEN SOURCE CONTRIBUTIONS",
     class: "",
     list: {
       class: "",
       items: [
-        "Personal and professional references available.",
-        "Phone numbers & email addresses by request."
+        "Web3.js, OpenClaw, Clawdmeter",
+        "Backstage, React Email"
       ]
     }
   }
@@ -321,11 +253,6 @@ const getNodeFromSkill = (skill) => {
 const skillBlocks = skillsInfo.map(getNodeFromSkill);
 
 $(function(){
-
-  // Direct append until microCash fixed
-  let piBlock = $("#personalInfo");
-  appendTo(nameBlock, piBlock);
-  appendTo(contactBlock, piBlock);
 
   mapExperienceFields("#experienceInfoSibling");
 
